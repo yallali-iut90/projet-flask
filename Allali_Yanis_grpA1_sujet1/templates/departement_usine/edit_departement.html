@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Modifier un Département</h2>
+
+    <form action="/departement-usine/edit" method="post">
+
+        <input type="hidden" name="id_departement" value="{{ dep.id_departement }}">
+
+        <div class="mb-3">
+            <label for="nom_departement" class="form-label">Nom du Département *</label>
+            <input type="text" class="form-control" name="nom_departement" id="nom_departement"
+                   value="{{ dep.nom_departement }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="logo" class="form-label">Logo (nom du fichier)</label>
+            <input type="text" class="form-control" name="logo" id="logo"
+                   value="{{ dep.logo }}" placeholder="ex : marketing.png">
+        </div>
+
+        <button type="submit" class="btn btn-warning">Modifier</button>
+        <a href="/departement-usine/show" class="btn btn-secondary">Annuler</a>
+
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Ajouter un Employé</h2>
+<form action="/employe/add" method="post">
+    <div class="mb-3">
+        <label for="nomEmploye" class="form-label">Nom</label>
+        <input type="text" class="form-control" name="nomEmploye" id="nomEmploye" required>
+    </div>
+    <div class="mb-3">
+        <label for="villeDept" class="form-label">Ville</label>
+        <input type="text" class="form-control" name="villeDept" id="villeDept" required>
+    </div>
+    <div class="mb-3">
+        <label for="dateEmbauche" class="form-label">Date Embauche</label>
+        <input type="date" class="form-control" name="dateEmbauche" id="dateEmbauche">
+    </div>
+    <div class="mb-3">
+        <label for="indice" class="form-label">Indice</label>
+        <input type="number" class="form-control" name="indice" id="indice">
+    </div>
+    <div class="mb-3">
+        <label for="salaire" class="form-label">Salaire</label>
+        <input type="number" class="form-control" name="salaire" id="salaire">
+    </div>
+    <div class="mb-3">
+        <label for="photo" class="form-label">Photo</label>
+        <input type="text" class="form-control" name="photo" id="photo">
+    </div>
+    <div class="mb-3">
+        <label for="departement_id" class="form-label">Département</label>
+        <select class="form-select" name="departement_id" id="departement_id">
+            {% for dep in departements %}
+            <option value="{{ dep.id }}">{{ dep.nomDepartement }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-success">Ajouter</button>
+</form>
+{% endblock %}

@@ -1,0 +1,1 @@
+mysql --user=yallali  --password=secret --host=serveurmysql --database=BDD_yallali_tp --skip-ssl

@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Filtrer les Employés</h2>
+
+<form action="/employe/filtre" method="post">
+    <div class="mb-3">
+        <label for="nomEmploye">Nom Employé</label>
+        <input type="text" name="nomEmploye" id="nomEmploye" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label for="salaire">Salaire minimum</label>
+        <input type="number" name="salaire" id="salaire" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label>Départements</label><br>
+        {% for dep in departements %}
+        <div class="form-check form-check-inline">
+            <input type="checkbox" name="departement_id" value="{{ dep.id }}" id="dep{{ dep.id }}" class="form-check-input">
+            <label for="dep{{ dep.id }}" class="form-check-label">{{ dep.nomDepartement }}</label>
+        </div>
+        {% endfor %}
+    </div>
+    <button type="submit" class="btn btn-primary">Filtrer</button>
+</form>
+
+<h3>Liste des employés</h3>
+<div class="row">
+    {% for emp in employes %}
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ emp.nomEmploye }}</h5>
+                <p class="card-text">Ville : {{ emp.villeDept }}</p>
+                <p class="card-text">Salaire : {{ emp.salaire }}</p>
+                <p class="card-text">Département ID : {{ emp.departement_id }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

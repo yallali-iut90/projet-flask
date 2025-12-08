@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Modifier un Employé</h2>
+
+    <form action="/employe/edit" method="post">
+        <input type="hidden" name="id_employe" value="{{ emp.id_employe }}">
+
+        <div class="mb-3">
+            <label for="nom_employe" class="form-label">Nom *</label>
+            <input type="text" class="form-control" name="nom_employe" id="nom_employe"
+                   value="{{ emp.nom_employe }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="ville_dept" class="form-label">Ville</label>
+            <input type="text" class="form-control" name="ville_dept" id="ville_dept"
+                   value="{{ emp.ville_dept }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="date_embauche" class="form-label">Date Embauche</label>
+            <input type="date" class="form-control" name="date_embauche" id="date_embauche"
+                   value="{{ emp.date_embauche }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="indice" class="form-label">Indice</label>
+            <input type="number" step="0.01" class="form-control" name="indice" id="indice"
+                   value="{{ emp.indice }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="salaire" class="form-label">Salaire</label>
+            <input type="number" step="0.01" class="form-control" name="salaire" id="salaire"
+                   value="{{ emp.salaire }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="photo" class="form-label">Photo </label>
+            <input type="text" class="form-control" name="photo" id="photo"
+                   value="{{ emp.photo }}" placeholder="exemple: employe.jpg">
+        </div>
+
+        <div class="mb-3">
+            <label for="departement_id" class="form-label">Département *</label>
+            <select class="form-select" name="departement_id" id="departement_id" required>
+                {% for dep in departements %}
+                <option value="{{ dep.id_departement }}"
+                        {% if dep.id_departement == emp.departement_id %}selected{% endif %}>
+                    {{ dep.nom_departement }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-warning">Modifier</button>
+        <a href="/employe/show" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>
+{% endblock %}

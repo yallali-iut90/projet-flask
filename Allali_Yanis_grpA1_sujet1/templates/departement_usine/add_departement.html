@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Ajouter un Département</h2>
+
+    <form action="/departement-usine/add" method="post">
+
+        <div class="mb-3">
+            <label for="nom_departement" class="form-label">Nom du département</label>
+            <input type="text" class="form-control" id="nom_departement" name="nom_departement" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="logo" class="form-label">Logo </label>
+            <input type="text" class="form-control" id="logo" name="logo" placeholder="ex : marketing.png">
+        </div>
+
+        <button type="submit" class="btn btn-success">Ajouter</button>
+    </form>
+</div>
+{% endblock %}

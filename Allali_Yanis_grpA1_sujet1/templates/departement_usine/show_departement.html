@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Liste des Départements</h2>
+    <p class="text-muted">Auteur : Yallali</p>
+
+    <div class="mb-3">
+        <a href="/departement-usine/add" class="btn btn-success">Ajouter un département</a>
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nom du Département</th>
+                <th>Logo</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dep in departements %}
+            <tr>
+                <td>{{ dep.id_departement }}</td>
+                <td>{{ dep.nom_departement }}</td>
+                <td>
+                    <img src="/static/images/{{ dep.logo }}" width="50" alt="{{ dep.nom_departement }}">
+                </td>
+                <td>
+                    <a href="/departement-usine/edit?id_departement={{ dep.id_departement }}"
+                       class="btn btn-warning btn-sm">Modifier</a>
+
+                    <a href="/departement-usine/delete?id_departement={{ dep.id_departement }}"
+                       class="btn btn-danger btn-sm">Supprimer</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

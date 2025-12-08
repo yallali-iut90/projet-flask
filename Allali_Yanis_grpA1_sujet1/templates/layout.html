@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini projet Flask</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="/static/images/logo_sujet_1.png" type="image/png">
+</head>
+<body>
+    <div class="container mt-3">
+
+        <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+            <a class="navbar-brand" href="/">
+                <img src="/static/images/logo_sujet_1.png" width="30" height="30" alt="Accueil">
+            </a>
+            <span class="navbar-text mx-2">Sujet 1</span>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav">
+                    <li class="nav-item mx-1">
+                        <a class="btn btn-primary" href="/departement-usine/show">Départements</a>
+                    </li>
+                    <li class="nav-item mx-1">
+                        <a class="btn btn-primary" href="/employe/show">Employés</a>
+                    </li>
+                    <li class="nav-item mx-1">
+                        <a class="btn btn-secondary" href="/employe/filtre">Filtre</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="alert alert-info">
+              {% for message in messages %}
+                <p>{{ message }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        {% if request.path == "/" %}
+            <div class="text-center mt-5">
+                <h2 style="font-weight: bold;">layout.html</h2>
+                <p style="font-size: 0.9rem; color: gray;">Page d’accueil du Sujet 1</p>
+            </div>
+        {% endif %}
+        {% endblock %}
+
+    </div>
+</body>
+</html>
